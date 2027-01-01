@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f6f2;
+    color: #18181b;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .bb-card {
+    @apply bg-surface border border-line rounded-xl shadow-card;
+  }
+
+  .bb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-tealbrand px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-tealbrand-dark active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed shadow-soft;
+  }
+
+  .bb-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-all duration-150 hover:bg-[#FAF9F6] hover:border-[#D4D0C7] active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .bb-input {
+    @apply w-full rounded-lg border border-line bg-[#FCFBF9] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-tealbrand focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/15;
+  }
+}
+
+/* Smooth fade-in for analysis cards */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms ease-out forwards;
+}
+
+/* Subtle custom scrollbars for split panes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d2c9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bdb8ad;
+}
+
+/* Quote highlight pulse inside source message viewer */
+.quote-highlight {
+  background-color: #fef08a;
+  color: #18181b;
+  padding: 1px 3px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #fde047;
+  transition: background-color 200ms ease;
+}
+
+/* Clean print layout when saving brief as PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
